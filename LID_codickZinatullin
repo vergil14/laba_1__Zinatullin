@@ -1,0 +1,36 @@
+void setup() {
+  Serial.begin(9600);
+
+  DDRB = 0b00111000;  
+  DDRC &= ~0b00000111;     
+  PORTC |= 0b00000111;     
+}
+
+void loop() {
+  uint8_t pinc = PINC;        // читаем порт C
+  PORTB &= ~0b00111000;       // выкл все светодиоды
+
+  Serial.print("PINC = ");
+  Serial.print(pinc, BIN);   
+  Serial.print("   PORTB = ");
+  Serial.print(PORTB, BIN); 
+  Serial.print("   ");
+
+  if ((pinc & 0b00000001) == 0) {   
+    PORTB |= 0b00100000;           
+    Serial.println("Кнопка A0 нажата → Красный");
+  }
+  else if ((pinc & 0b00000010) == 0) {   
+    PORTB |= 0b00010000;                
+    Serial.println("Кнопка A1 нажата → Жёлтый");
+  }
+  else if ((pinc & 0b00000100) == 0) {   
+    PORTB |= 0b00001000;                
+    Serial.println("Кнопка A2 нажата → Зелёный");
+  }
+  else {
+    Serial.println("Кнопки не нажаты");
+  }
+
+  delay(2000);
+}
